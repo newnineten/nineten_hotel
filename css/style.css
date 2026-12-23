@@ -27,7 +27,7 @@ nav .links a:hover{opacity:1}
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;min-height:min(88vh,780px);display:flex;align-items:flex-end;padding:140px 0 72px}
 .hero .wrap{position:relative;z-index:2;width:100%;display:block;pointer-events:none}
-.tag{margin:0;font-weight:300;font-size:clamp(40px,7vw,84px);line-height:1.04;letter-spacing:-.01em}
+.tag{margin:0;font-weight:300;font-size:clamp(17px,5.4vw,72px);line-height:1.04;letter-spacing:-.01em;white-space:nowrap}
 .tag::before{content:"";display:block;width:48px;height:2px;background:#fff;margin-bottom:26px}
 .hero p{margin:18px 0 0;font-size:clamp(17px,2vw,21px);font-weight:300;letter-spacing:.03em;opacity:.92}
 
@@ -112,12 +112,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 
 /* room photo sliders */
 .rs{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--tint);touch-action:pan-y;cursor:grab}
-.rs::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,18,36,0) 38%,rgba(0,18,36,.62) 100%),linear-gradient(180deg,rgba(0,18,36,.12) 0%,rgba(0,18,36,0) 25%,rgba(0,18,36,0) 62%,rgba(0,18,36,.55) 100%)}
 .rslide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;user-select:none;-webkit-user-drag:none}
 .rslide.on{opacity:1}
 .rdots{position:absolute;z-index:2;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:4px}
 .rdots button{position:relative;width:30px;height:20px;border:0;background:none;padding:0;cursor:pointer}
-.rdots button::after{content:"";position:absolute;left:4px;right:4px;top:9px;height:2px;background:rgba(255,255,255,.5)}
+.rdots button::after{content:"";position:absolute;left:4px;right:4px;top:9px;height:2px;background:rgba(255,255,255,.6);box-shadow:0 0 4px rgba(0,0,0,.55)}
 .rdots button.on::after{background:#fff}
 @media(prefers-reduced-motion:reduce){.rslide{transition:none}}
 
@@ -127,3 +126,4 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 @media(min-width:761px){.actions .btn,.actions .btn.solid{flex:0 0 auto}}
 .actions{align-items:center}
 .actions .note{color:var(--muted);font-size:14.5px;letter-spacing:.04em}
+.about{max-width:62ch;margin:0;font-size:19px;line-height:1.75;color:var(--ink)}
