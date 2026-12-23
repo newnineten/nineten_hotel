@@ -11,8 +11,13 @@
 <body>
 
 <header class="hero">
-  <img class="photo" src="images/hero.jpg" alt="A calm navy bedroom with white bedding and wooden furniture" fetchpriority="high">
+  <div class="slides" id="slides" role="group" aria-roledescription="carousel" aria-label="Hotel photos">
+    <img class="slide on" src="images/slide-reception.jpg" alt="Reception desk with warm wood panelling" style="object-position:50% 62%" draggable="false">
+    <img class="slide" src="images/slide-lounge.jpg" alt="Guest lounge with sofa and a Tibetan thangka on the wall" style="object-position:50% 45%" draggable="false">
+    <img class="slide" src="images/slide-lobby.jpg" alt="Lobby with elevator and green plants" style="object-position:50% 50%" draggable="false">
+  </div>
   <div class="shade"></div>
+  <div class="dots" id="dots"></div>
   <nav aria-label="Main">
     <span class="mini">NINE/TEN</span>
     <div class="links"><a href="#rooms">Rooms</a><a href="#amenities">Amenities</a><a href="#contact">Contact</a><a class="keep" href="#book">Book now</a></div>
@@ -38,11 +43,11 @@
           <div><label for="rooms">Rooms</label>
             <select id="rooms"><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
           <div class="wide"><label for="type">Room type</label>
-            <select id="type"><option>Any room</option><option>Standard Twin Room</option><option>Deluxe Twin Room</option></select></div>
+            <select id="type"><option>Any room</option><option>Single Bed A/C</option><option>Double Bed A/C</option><option>Double Bed Deluxe A/C</option><option>Double Bed Suite A/C</option></select></div>
           <div class="wide"><label for="name">Your name</label><input type="text" id="name" placeholder="Full name" autocomplete="name"></div>
         </div>
         <p class="nights" id="nights" aria-live="polite"></p>
-        <button class="btn solid" id="send" type="button">Enquire on WhatsApp</button>
+        <div class="actions"><button class="btn solid" id="send" type="button">Enquire on WhatsApp</button><span class="note">Best experience on mobile</span></div>
         <p class="err" id="err" role="alert"></p>
       </div>
     </div>
@@ -51,10 +56,19 @@
   <section id="rooms">
     <div class="wrap">
       <h2 class="title">Rooms</h2>
-      <p class="lead">Spacious twin-bed rooms for every budget. Message us for the best available room.</p>
+      <p class="lead">Air-conditioned rooms for solo travellers, couples and groups of up to four. Message us for the best available room.</p>
       <div class="rooms">
-        <article class="room"><div class="pic"><img src="images/room-standard-twin.jpg" alt="Twin room with white walls and wooden beds" loading="lazy"></div><div class="body"><h3>Standard Twin Room</h3><p>Two double beds, bright white walls and plenty of floor space.</p><div class="price">₹1,000 <small>per night</small></div></div></article>
-        <article class="room"><div class="pic"><img src="images/room-deluxe-twin.jpg" alt="Twin room with dark wood wall panelling" loading="lazy"></div><div class="body"><h3>Deluxe Twin Room</h3><p>Two double beds with wood-panelled walls and a bedside table.</p><div class="price">₹1,500 <small>per night</small></div></div></article>
+        <article class="room"><div class="rs" role="group" aria-roledescription="carousel" aria-label="Single Bed A/C photos">
+        <img class="rslide on" src="images/rooms/single-1.jpg" alt="Single Bed A/C, photo 1" draggable="false">
+        <img class="rslide" src="images/rooms/single-2.jpg" alt="Single Bed A/C, photo 2" draggable="false" loading="lazy"></div><div class="body"><h3>Single Bed A/C</h3><p>Air-conditioned room with a single bed, ideal for solo travellers.</p><div class="price">₹1,200 <small>per night</small></div></div></article>
+        <article class="room"><div class="rs" role="group" aria-roledescription="carousel" aria-label="Double Bed A/C photos">
+        <img class="rslide on" src="images/rooms/double-1.jpg" alt="Double Bed A/C, photo 1" draggable="false">
+        <img class="rslide" src="images/rooms/double-2.jpg" alt="Double Bed A/C, photo 2" draggable="false" loading="lazy"></div><div class="body"><h3>Double Bed A/C</h3><p>Air-conditioned room with a double bed. Accommodates up to 4 guests.</p><div class="price">₹1,500 <small>per night</small></div></div></article>
+        <article class="room"><div class="rs" role="group" aria-roledescription="carousel" aria-label="Double Bed Deluxe A/C photos">
+        <img class="rslide on" src="images/rooms/deluxe-1.jpg" alt="Double Bed Deluxe A/C, photo 1" draggable="false">
+        <img class="rslide" src="images/rooms/deluxe-2.jpg" alt="Double Bed Deluxe A/C, photo 2" draggable="false" loading="lazy"></div><div class="body"><h3>Double Bed Deluxe A/C</h3><p>Air-conditioned deluxe room with a double bed. Accommodates up to 4 guests.</p><div class="price">₹1,800 <small>per night</small></div></div></article>
+        <article class="room"><div class="rs" role="group" aria-roledescription="carousel" aria-label="Double Bed Suite A/C photos">
+        <img class="rslide on" src="images/rooms/suite-1.jpg" alt="Double Bed Suite A/C, photo 1" draggable="false"></div><div class="body"><h3>Double Bed Suite A/C</h3><p>Our premium air-conditioned room with a double bed. Accommodates up to 4 guests.</p><div class="price">₹2,200 <small>per night</small></div></div></article>
       </div>
     </div>
   </section>
@@ -64,13 +78,10 @@
       <h2 class="title">Amenities</h2>
       <p class="lead">Everything you need for a short trip or a long stay.</p>
       <div class="amen">
-        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10.5 10.5 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><p>Free Wi-Fi<span>In every room</span></p></div>
-        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10h2a2.5 2.5 0 0 1 0 5h-2M7 3v3M11 3v3"/></svg><p>Breakfast<span>Served 7:00 to 10:30</span></p></div>
-        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.2 7l15.6 10M4.2 17L19.8 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg><p>AC rooms<span>Ask when booking</span></p></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10.5 10.5 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><p>Wi-Fi<span>Stay connected</span></p></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.2 7l15.6 10M4.2 17L19.8 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg><p>A/C<span>Air-conditioned rooms</span></p></div>
         <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M12 2.5v19M7 10l2-2.5 2 2.5M13 14l2 2.5 2-2.5"/></svg><p>Elevator<span>Easy access to all floors</span></p></div>
         <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 17V7H13a3 3 0 0 1 0 6H9.5"/></svg><p>Parking<span>On site</span></p></div>
-        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 8V6M10 6h4"/></svg><p>24-hour reception<span>Always staffed</span></p></div>
-        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="14" r="4.5"/><path d="M7.5 6h.01M10.5 6h.01"/></svg><p>Laundry<span>Same-day service</span></p></div>
       </div>
     </div>
   </section>
@@ -82,15 +93,35 @@
         <dl>
           <dt>Address</dt><dd>Nine Ten Hotel, Ward No 10, Nabin Sen Rd, near Gurudwara, Mahananda Para, Siliguri, West Bengal 734001</dd>
           <dt>Check-in / Check-out</dt><dd>2:00 PM / 11:00 AM</dd>
+          <dt>Reception (call)</dt><dd><a href="#" id="call-link">Call reception</a></dd>
           <dt>WhatsApp</dt><dd><a href="#" id="wa-link">Message the front desk</a></dd>
         </dl>
       </div>
-      <div class="map"><div><strong>Mahananda Para, Siliguri</strong><br><span style="opacity:.8">Near Gurudwara, Nabin Sen Road</span><br><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nine+Ten+Hotel+Nabin+Sen+Rd+Mahananda+Para+Siliguri+734001">Open in Google Maps</a></div></div>
+      <div class="map">
+        <div class="mapfb" id="mapfb" hidden>
+          <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map: New Nine Ten Hotel on Nabin Sen Road, Mahananda Para, Siliguri">
+            <rect width="600" height="320" class="m-bg"/>
+            <path d="M-10,262 C130,222 230,300 350,262 S540,222 610,248" fill="none" stroke="#BCD4EA" stroke-width="36" stroke-linecap="round"/>
+            <g class="m-block"><rect x="20" y="20" width="90" height="62" rx="4"/><rect x="132" y="20" width="96" height="62" rx="4"/><rect x="250" y="20" width="110" height="62" rx="4"/><rect x="384" y="20" width="84" height="62" rx="4"/><rect x="492" y="20" width="90" height="62" rx="4"/>
+              <rect x="20" y="104" width="90" height="36" rx="4"/><rect x="132" y="104" width="96" height="36" rx="4"/><rect x="384" y="104" width="84" height="36" rx="4"/><rect x="492" y="104" width="90" height="36" rx="4"/>
+              <rect x="20" y="186" width="90" height="38" rx="4"/><rect x="132" y="186" width="96" height="38" rx="4"/><rect x="250" y="186" width="110" height="38" rx="4"/><rect x="384" y="186" width="84" height="38" rx="4"/></g>
+            <g class="m-road"><path d="M-10,164 L610,148" stroke-width="16"/><path d="M120,-10 L124,330M240,-10 L238,330M372,-10 L376,330M480,-10 L484,330" stroke-width="8"/></g>
+            <text x="40" y="171" class="m-label" transform="rotate(-1.5 40 171)">Nabin Sen Rd</text>
+            <text x="400" y="284" class="m-label">Mahananda</text>
+            <ellipse cx="300" cy="158" rx="12" ry="4" fill="rgba(0,20,45,.25)"/>
+            <path d="M300 158C286 140 280 132 280 120a20 20 0 0 1 40 0C320 132 314 140 300 158Z" fill="#002B53"/><circle cx="300" cy="120" r="7" fill="#fff"/>
+            <rect x="228" y="172" width="144" height="28" rx="3" class="m-tag"/><text x="300" y="191" text-anchor="middle" class="m-tagtext">New Nine Ten Hotel</text>
+          </svg>
+        </div>
+        <iframe id="mapframe" title="Map showing the location of New Nine Ten Hotel" data-src="https://www.google.com/maps?q=Nabin+Sen+Rd,+Mahananda+Para,+Siliguri,+West+Bengal+734001&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nabin+Sen+Rd,+Mahananda+Para,+Siliguri,+West+Bengal+734001">Open in Google Maps</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>© <span id="yr"></span> Nine Ten Hotel. All rights reserved.</footer>
+<a class="call" id="call-float" href="#" aria-label="Call reception"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
 <a class="wa" id="wa-float" href="#" aria-label="Chat on WhatsApp">WhatsApp</a>
 
 <script src="js/main.js"></script>

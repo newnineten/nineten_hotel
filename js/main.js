@@ -1,5 +1,7 @@
 // ===== EDIT THIS: WhatsApp number with country code, digits only (e.g. 919876543210) =====
 var WA_NUMBER = "918653535638";
+// Reception phone number used by the Call buttons (country code + number, digits only)
+var CALL_NUMBER = "918653535638";
 // ======================================================================================
 var $ = function(id){return document.getElementById(id)};
 var inEl=$("in"), outEl=$("out");
@@ -38,3 +40,83 @@ $("send").addEventListener("click",function(){
     "Room type: "+$("type").value;
   window.open(waLink(msg),"_blank","noopener");
 });
+
+
+// ===== Hero photo gallery: auto-plays, swipe or drag to change, dots to jump =====
+(function(){
+  var box=$("slides"), dots=$("dots"); if(!box||!dots) return;
+  var slides=box.querySelectorAll(".slide"), cur=0, timer=null, startX=null;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SECONDS=5; // time each photo stays on screen
+  slides.forEach(function(_,i){
+    var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label","Show photo "+(i+1));
+    b.addEventListener("click",function(){go(i);restart()}); dots.appendChild(b);
+  });
+  function go(i){
+    cur=(i+slides.length)%slides.length;
+    slides.forEach(function(el,k){el.classList.toggle("on",k===cur)});
+    for(var k=0;k<dots.children.length;k++) dots.children[k].classList.toggle("on",k===cur);
+  }
+  function start(){ if(!reduce && !timer) timer=setInterval(function(){go(cur+1)},SECONDS*1000) }
+  function stop(){ clearInterval(timer); timer=null }
+  function restart(){ stop(); start() }
+  box.addEventListener("pointerdown",function(e){startX=e.clientX;stop()});
+  box.addEventListener("pointerup",function(e){
+    if(startX!==null){var d=e.clientX-startX; if(Math.abs(d)>40) go(cur+(d<0?1:-1));}
+    startX=null; start();
+  });
+  box.addEventListener("pointercancel",function(){startX=null;start()});
+  document.addEventListener("visibilitychange",function(){document.hidden?stop():start()});
+  go(0); start();
+})();
+
+
+// ===== Map: load the live Google map; show an illustrated map if it is blocked or offline =====
+(function(){
+  var fr=$("mapframe"), fb=$("mapfb"); if(!fr||!fb) return;
+  function fallback(){ fr.style.display="none"; fb.hidden=false; }
+  document.addEventListener("securitypolicyviolation",function(e){
+    if(/google/.test(e.blockedURI||"")) fallback();
+  });
+  if(!navigator.onLine){ fallback(); return; }
+  fr.src=fr.getAttribute("data-src");
+})();
+
+
+// ===== Call buttons =====
+(function(){
+  var n=String(CALL_NUMBER).replace(/\D/g,"");
+  var pretty=n.length===12?"+"+n.slice(0,2)+" "+n.slice(2,7)+" "+n.slice(7):"+"+n;
+  ["call-float","call-link"].forEach(function(id){var a=$(id); if(a) a.href="tel:+"+n});
+  var t=$("call-link"); if(t) t.textContent=pretty;
+})();
+
+
+// ===== Room photo sliders: auto-change, swipe or drag, dots =====
+(function(){
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SECONDS=6; // time each room photo stays on screen
+  document.querySelectorAll(".rs").forEach(function(box,bi){
+    var slides=box.querySelectorAll(".rslide"); if(slides.length<2) return;
+    var dots=document.createElement("div"); dots.className="rdots"; box.appendChild(dots);
+    var cur=0,timer=null,startX=null;
+    slides.forEach(function(_,i){
+      var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label","Show photo "+(i+1));
+      b.addEventListener("click",function(){go(i)}); dots.appendChild(b);
+    });
+    function go(i){
+      cur=(i+slides.length)%slides.length;
+      slides.forEach(function(el,k){el.classList.toggle("on",k===cur)});
+      for(var k=0;k<dots.children.length;k++) dots.children[k].classList.toggle("on",k===cur);
+    }
+    function start(){ if(!reduce&&!timer) timer=setInterval(function(){go(cur+1)},SECONDS*1000) }
+    function stop(){ clearInterval(timer); timer=null }
+    box.addEventListener("pointerdown",function(e){startX=e.clientX;stop()});
+    box.addEventListener("pointerup",function(e){
+      if(startX!==null){var d=e.clientX-startX; if(Math.abs(d)>40) go(cur+(d<0?1:-1));}
+      startX=null; start();
+    });
+    box.addEventListener("pointercancel",function(){startX=null;start()});
+    go(0); setTimeout(start,bi*1500); // staggered so all four do not change at once
+  });
+})();
